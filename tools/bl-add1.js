@@ -1,0 +1,24 @@
+const s=ms=>new Promise(r=>setTimeout(r,ms));
+const P=[["comoda-provence-ratan", "comode/comoda-alba-din-lemn-de-mahon-si-ratan-cu-sertare-90-x-115-x-25-cm-provence"], ["noptiera-provence-alba", "noptiere/noptiera-alba-din-lemn-de-mahon-cu-sertar-67-5-x-40-x-31-25-cm-provence"], ["comoda-provence-mica", "comode/comoda-alba-din-lemn-de-mahon-cu-sertare-60-x-50-x-30-cm-provence"], ["noptiera-inalta-provence", "dulapuri/noptiera-inalta-din-lemn-de-mahon-cu-2-sertare-si-usa-80-x-36-x-25-cm-provence"], ["etajera-provence", "etajere/etajera-din-lemn-de-mahon-cu-sertare-180-x-97-x-34-cm-provence"], ["birou-secretaire-provence", "birouri/birou-secretaire-din-lemn-de-mahon-cu-sertare-98-x-100-x-56-cm-provence"], ["consola-provence", "console/consola-vintage-din-lemn-de-mahon-cu-sertare-90-x-155-x-45-cm-provence"], ["consola-semicirculara-provence", "console/consola-semicirculara-vintage-din-lemn-de-mahon-cu-sertar-75-x-81-x-40-cm-provence"], ["bufet-provence", "bufete/bufet-din-lemn-de-mahon-natural-cu-usi-90-x-90-x-45-cm-provence"], ["noptiera-provence-2-sertare", "noptiere/noptiera-alba-din-lemn-de-mahon-cu-2-sertare-60-x-45-x-35-cm-provence"], ["set-2-masute-provence", "masute-laterale/set-2-masute-laterale-extensibile-vintage-din-lemn-de-mahon-66-x-55-x-35-cm-provence"], ["etajera-ferronnerie", "etajere/etajera-pliabila-vintage-din-metal-155-x-70-x-37-cm-ferronnerie"], ["noptiera-provence-usa", "noptiere/noptiera-alba-din-lemn-de-mahon-cu-usa-si-sertar-67-x-52-x-38-cm-provence"], ["masuta-plante-provence", "masute-laterale/masuta-suport-pentru-plante-din-lemn-de-mahon-alba-si-natur-66-x-25-x-25-cm-provence"], ["comoda-apothicaire", "comode/comoda-alba-din-lemn-de-pin-cu-12-sertare-119-x-50-x-35-cm-apothicaire"], ["dulap-colt-encoignure", "dulapuri/dulap-de-colt-din-lemn-cu-2-usi-150-x-90-x-57-cm-encoignure"], ["consola-bistrot", "console/consola-vintage-din-lemn-si-zinc-cu-sertare-si-raft-87-x-117-x-43-cm-bistrot"], ["carucior-atelier", "accesorii-si-suporturi/carucior-de-servire-vintage-din-metal-pe-roti-68-x-62-x-35-cm-atelier"], ["masa-servire-bistrot", "insule-bucatarie/masa-de-servire-din-lemn-si-metal-cu-sertare-si-rafturi-85-x-120-x-50-cm-bistrot"], ["scaun-bistrot", "scaune-dining/scaun-bistro-vintage-din-lemn-de-ulm-si-metal-89-x-51-x-55-cm-bistrot"], ["scaun-bistrot-stivuibil", "scaune-dining/scaun-bistro-stivuibil-din-lemn-de-ulm-albit-89-x-51-x-55-cm-bistrot"], ["canapea-manau", "canapele/canapea-2-locuri-din-ratan-80-x-106-x-62-cm-manau"], ["scaun-bar-tracteur", "scaune-bar/scaun-de-bar-rotativ-vintage-galben-din-metal-cu-sezut-de-tractor-84-x-o-54-cm-tracteur"], ["masa-bar-atelier", "mese/masa-de-bar-rotunda-vintage-din-metal-104-x-o-70-cm-atelier"], ["taburet-velo", "taburete-si-pufuri/taburet-inalt-din-piele-de-capra-si-metal-in-forma-de-bicicleta-73-x-o-39-cm-velo"]];
+const SZ=['300x250','728x90','160x600','300x600','320x100'];
+const D=JSON.parse(localStorage.getItem('AG1DONE')||'[]');
+const J=[];P.forEach((p,i)=>SZ.forEach(z=>J.push([z,String(i+1).padStart(2,'0'),p[0],'https://www.countryhome.ro/'+p[1]])));
+const j=J.find(x=>!D.includes(x[0]+'-'+x[1]));
+if(!j) return 'ALLDONE '+D.length;
+const [size,nn,slug,link]=j;const key=size+'-'+nn;
+for(let k=0;k<20&&!document.querySelector('input[type=file]');k++)await s(500);
+const fi=document.querySelector('input[type=file]');if(!fi)return 'nofile '+key;
+const fname=`AG-${size}-${nn}-${slug}.jpg`;
+const b=await (await fetch(`https://raw.githubusercontent.com/countryhomero/newsletter-assets/main/bannere-afiliati/aubry-gaspard-set-1/${size}/${fname}`)).blob();
+const dt=new DataTransfer();dt.items.add(new File([b],fname,{type:'image/jpeg'}));fi.files=dt.files;fi.dispatchEvent(new Event('change',{bubbles:true}));
+await s(1200);
+const url=[...document.querySelectorAll('input[type=text]')].find(i=>!i.placeholder);const cat=document.querySelector('input[placeholder^=Select]');
+url.focus();url.value=link;url.dispatchEvent(new Event('input',{bubbles:true}));url.dispatchEvent(new Event('blur',{bubbles:true}));
+cat.click();await s(800);cat.focus();cat.value='Aubry';cat.dispatchEvent(new Event('input',{bubbles:true}));await s(1200);
+const li=[...document.querySelectorAll('li.dropdown-item')].find(l=>l.innerText.trim()==='Aubry Gaspard - 15% reducere');if(!li)return 'nocat '+key;
+li.click();await s(600);if(cat.value!=='Aubry Gaspard - 15% reducere')return 'catval '+key;
+const btn=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Save');if(btn.disabled)return 'disabled '+key;
+btn.click();
+for(let k=0;k<30;k++){await s(500);if(!location.pathname.endsWith('/new'))break}
+if(location.pathname.endsWith('/new'))return 'notsaved '+key;
+D.push(key);localStorage.setItem('AG1DONE',JSON.stringify(D));return 'OK '+key+' total '+D.length;
