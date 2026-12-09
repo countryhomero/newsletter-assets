@@ -1,0 +1,24 @@
+const s=ms=>new Promise(r=>setTimeout(r,ms));
+const P=[['canapea-cadillac','canapele/canapea-vintage-din-metal-piele-de-bivol-si-sticla-in-forma-de-masina-81-x-170-x-70-cm-cadillac'],['fotoliu-cavalier','fotolii/fotoliu-din-piele-de-bivol-71-x-59-x-84-cm-cavalier'],['scaun-bar-cavalier','scaune-bar/scaun-de-bar-vintage-din-metal-si-piele-de-bivol-76-x-40-x-40-cm-cavalier'],['scaun-cu-taburet-cavalier','scaune/scaun-maro-din-piele-de-bivol-si-metal-cu-taburet-pentru-picioare-46-x-60-x-77-cm-cavalier'],['banca-cavalier','banchete/banca-din-piele-si-lemn-48-x-88-x-32-cm-cavalier'],['puf-cavalier','taburete-si-pufuri/puf-cub-din-piele-42-x-40-x-40-cm-cavalier'],['bufet-grange','bufete/bufet-din-lemn-reciclat-cu-2-usi-80-x-80-x-40-cm-grange'],['cufar-grange','cufere/cufar-din-lemn-masiv-reciclat-45-x-45-x-45-cm-grange'],['comoda-grange-8-sertare','comode/comoda-din-lemn-reciclat-cu-8-sertare-108-x-76-x-35-cm-grange'],['consola-grange','console/consola-din-lemn-reciclat-cu-sertare-si-raft-90-x-60-x-35-cm-grange'],['birou-grange','birouri/birou-din-lemn-de-pin-reciclat-cu-sertare-75-x-130-x-58-cm-grange'],['masa-fermier','mese-dining/masa-dining-din-lemn-de-mango-77-x-185-x-90-cm-fermier'],['comoda-ranch','comode/comoda-din-lemn-de-mango-si-piele-de-vaca-cu-sertare-105-x-80-x-33-cm-ranch'],['masuta-cafea-grange','masute-de-cafea/masuta-de-cafea-rotunda-din-lemn-reciclat-39-x-o-66-cm-grange'],['noptiera-ranch','noptiere/noptiera-din-lemn-de-mango-si-piele-de-vaca-cu-sertar-60-x-45-x-35-cm-ranch'],['birou-ranch','birouri/birou-din-lemn-de-mango-metal-si-piele-de-vaca-cu-sertare-78-x-116-x-60-cm-ranch'],['banca-ranch','banchete/banca-din-lemn-reciclat-si-piele-de-vaca-52-x-100-x-30-cm-ranch'],['etajera-grange','etajere/etajera-din-lemn-de-pin-reciclat-200-x-80-x-37-cm-grange'],['banca-depozitare-ranch','banchete/banca-cu-depozitare-din-lemn-reciclat-si-piele-de-vaca-45-x-96-x-40-cm-ranch'],['scaun-ranch','scaune-dining/scaun-din-lemn-de-eucalipt-si-piele-de-vaca-86-x-45-x-53-cm-ranch'],['scaun-bar-ranch','scaune-bar/scaun-de-bar-din-lemn-si-piele-de-vaca-80-x-40-x-40-cm-ranch'],['taburet-ranch','taburete-si-pufuri/taburet-din-lemn-reciclat-si-piele-de-vaca-50-x-32-x-32-cm-ranch'],['puf-ranch','taburete-si-pufuri/puf-din-piele-de-vaca-si-bumbac-30-x-50-x-50-cm-ranch'],['cufar-malle-1920','cufere/cufar-din-ratan-si-piele-40-x-40-x-26-cm-malle'],['set-2-cufere-malle','cufere/set-2-cufere-din-ratan-albit-si-lemn-de-mango-44-x-76-x-46-cm-malle']];
+const SZ=['300x250','728x90','160x600','300x600','320x100'];
+const D=JSON.parse(localStorage.getItem('AGDONE')||'[]');
+const J=[];P.forEach((p,i)=>SZ.forEach(z=>J.push([z,String(i+1).padStart(2,'0'),p[0],'https://www.countryhome.ro/'+p[1]])));
+const j=J.find(x=>!D.includes(x[0]+'-'+x[1]));
+if(!j) return 'ALLDONE '+D.length;
+const [size,nn,slug,link]=j;const key=size+'-'+nn;
+for(let k=0;k<20&&!document.querySelector('input[type=file]');k++)await s(500);
+const fi=document.querySelector('input[type=file]');if(!fi)return 'nofile '+key;
+const fname=`AG-${size}-${nn}-${slug}.jpg`;
+const b=await (await fetch(`https://raw.githubusercontent.com/countryhomero/newsletter-assets/main/bannere-afiliati/aubry-gaspard-set-2/${size}/${fname}`)).blob();
+const dt=new DataTransfer();dt.items.add(new File([b],fname,{type:'image/jpeg'}));fi.files=dt.files;fi.dispatchEvent(new Event('change',{bubbles:true}));
+await s(1200);
+const url=[...document.querySelectorAll('input[type=text]')].find(i=>!i.placeholder);const cat=document.querySelector('input[placeholder^=Select]');
+url.focus();url.value=link;url.dispatchEvent(new Event('input',{bubbles:true}));url.dispatchEvent(new Event('blur',{bubbles:true}));
+cat.click();await s(800);cat.focus();cat.value='Aubry';cat.dispatchEvent(new Event('input',{bubbles:true}));await s(1200);
+const li=[...document.querySelectorAll('li.dropdown-item')].find(l=>l.innerText.trim()==='Aubry Gaspard - 15% reducere');if(!li)return 'nocat '+key;
+li.click();await s(600);if(cat.value!=='Aubry Gaspard - 15% reducere')return 'catval '+key;
+const btn=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Save');if(btn.disabled)return 'disabled '+key;
+btn.click();
+for(let k=0;k<30;k++){await s(500);if(!location.pathname.endsWith('/new'))break}
+if(location.pathname.endsWith('/new'))return 'notsaved '+key;
+D.push(key);localStorage.setItem('AGDONE',JSON.stringify(D));return 'OK '+key+' total '+D.length;
