@@ -1,0 +1,24 @@
+const s=ms=>new Promise(r=>setTimeout(r,ms));
+const P=[["lustra-bali", "lustre/lustra-rotunda-din-bambus-si-metal-auriu-38-x-o-60-cm-bali"], ["lustra-manau", "lustre/lustra-inalta-din-ratan-natural-68-x-o-45-cm-manau"], ["lustra-macrame-boheme", "lustre/lustra-din-macrame-de-bumbac-si-metal-77-x-o-36-cm-boheme"], ["lustra-sferica-atelier", "lustre/lustra-sferica-vintage-din-metal-cuprat-si-lemn-170-x-o-51-cm-atelier"], ["lustra-piele-vaca-ranch", "lustre/lustra-din-piele-de-vaca-si-metal-28-x-o-34-cm-ranch"], ["lampadar-archi", "lampadare/lampadar-din-lemn-reciclat-si-metal-cu-brat-articulat-142-x-94-x-25-5-cm-archi"], ["lampadar-bambouseraie", "lampadare/lampadar-din-metal-si-bambus-natural-133-x-25-x-30-cm-bambouseraie"], ["lampa-pisica-minou", "lampi-de-masa/lampa-de-masa-din-metal-si-lemn-cu-pisica-45-x-o-25-5-cm-minou"], ["lampa-coarne-cerb-alpage", "lampi-de-masa/lampa-de-masa-din-lemn-de-pin-cu-abajur-cu-coarne-de-cerb-40-x-o-22-5-cm-alpage"], ["lampa-birou-atelier", "lampi-de-masa/lampa-de-birou-inalta-din-otel-periat-76-x-o-16-cm-atelier"], ["set-2-cosuri-cartofi-potager", "cosuri/set-2-cosuri-pentru-cartofi-din-rachita-si-iuta-47-x-34-x-43-cm-potager"], ["covoras-brazi-alpage", "covorase-de-intrare/covoras-de-intrare-din-fibra-de-cocos-cu-brazi-40-x-60-cm-alpage"], ["cos-rufe-roti-lavandiere", "cosuri-de-rufe-si-depozitare/cos-de-rufe-din-rachita-pe-roti-40-x-36-x-88-cm-lavandiere"], ["cos-ciuperci-moisson", "cosuri/cos-pentru-ciuperci-din-rachita-32-x-51-x-35-cm-moisson"], ["cos-sarma-chanteclair", "cosuri/cos-vintage-din-plasa-de-sarma-cu-cocos-32-x-36-x-26-cm-chanteclair"], ["set-3-cosuri-fleurs", "cosuri/set-3-cosuri-de-depozitare-din-zambila-de-apa-cu-flori-o-40-x-46-cm-fleurs"], ["set-3-cosuri-chevre", "cosuri/set-3-cosuri-de-depozitare-din-ratan-si-piele-de-capra-30-x-50-x-40-cm-chevre"], ["set-4-cosuri-boheme", "cosuri/set-4-cosuri-de-depozitare-din-fibra-de-banan-si-sisal-cu-franjuri-34-x-42-x-32-cm-boheme"], ["cos-spate-vendange", "cosuri/cos-de-spate-gri-din-rachita-87-x-40-x-40-cm-vendange"], ["covor-piele-vaca-ranch", "covoare/covor-din-piele-de-vaca-naturala-200-cm-ranch"], ["covor-rotund-jaipur", "covoare/covor-rotund-multicolor-din-iuta-si-bumbac-o-120-cm-jaipur"], ["perna-coarne-cerb-alpage", "perne-decorative-si-fete-de-perna/perna-decorativa-crem-din-in-si-bumbac-cu-coarne-de-cerb-40-x-40-cm-alpage"], ["perna-inima-coeur", "perne-decorative-si-fete-de-perna/perna-decorativa-gri-din-bumbac-si-in-in-forma-de-inima-38-x-38-cm-coeur"], ["pled-alpage", "paturi-si-pleduri/pled-verde-din-bumbac-capitonat-130-x-170-cm-alpage"], ["husa-termofor-alpage", "paturi-si-pleduri/husa-pentru-termofor-din-fetru-si-blana-artificiala-16-x-26-cm-alpage"]];
+const SZ=['300x250','728x90','160x600','300x600','320x100'];
+const D=JSON.parse(localStorage.getItem('AG3DONE')||'[]');
+const J=[];P.forEach((p,i)=>SZ.forEach(z=>J.push([z,String(i+1).padStart(2,'0'),p[0],'https://www.countryhome.ro/'+p[1]])));
+const j=J.find(x=>!D.includes(x[0]+'-'+x[1]));
+if(!j) return 'ALLDONE '+D.length;
+const [size,nn,slug,link]=j;const key=size+'-'+nn;
+for(let k=0;k<20&&!document.querySelector('input[type=file]');k++)await s(500);
+const fi=document.querySelector('input[type=file]');if(!fi)return 'nofile '+key;
+const fname=`AG-${size}-${nn}-${slug}.jpg`;
+const b=await (await fetch(`https://raw.githubusercontent.com/countryhomero/newsletter-assets/main/bannere-afiliati/aubry-gaspard-set-3/${size}/${fname}`)).blob();
+const dt=new DataTransfer();dt.items.add(new File([b],fname,{type:'image/jpeg'}));fi.files=dt.files;fi.dispatchEvent(new Event('change',{bubbles:true}));
+await s(1200);
+const url=[...document.querySelectorAll('input[type=text]')].find(i=>!i.placeholder);const cat=document.querySelector('input[placeholder^=Select]');
+url.focus();url.value=link;url.dispatchEvent(new Event('input',{bubbles:true}));url.dispatchEvent(new Event('blur',{bubbles:true}));
+cat.click();await s(800);cat.focus();cat.value='Aubry';cat.dispatchEvent(new Event('input',{bubbles:true}));await s(1200);
+const li=[...document.querySelectorAll('li.dropdown-item')].find(l=>l.innerText.trim()==='Aubry Gaspard - 15% reducere');if(!li)return 'nocat '+key;
+li.click();await s(600);if(cat.value!=='Aubry Gaspard - 15% reducere')return 'catval '+key;
+const btn=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Save');if(btn.disabled)return 'disabled '+key;
+btn.click();
+for(let k=0;k<30;k++){await s(500);if(!location.pathname.endsWith('/new'))break}
+if(location.pathname.endsWith('/new'))return 'notsaved '+key;
+D.push(key);localStorage.setItem('AG3DONE',JSON.stringify(D));return 'OK '+key+' total '+D.length;
